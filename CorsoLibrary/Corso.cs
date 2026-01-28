@@ -75,12 +75,18 @@ public class Corso
 
     public float MediaStudentiPresenti()
     {
+        if (Lezioni.Count == 0)
+        {
+            return 0;
+        }
+
         float somma = 0;
         foreach (var lezione in Lezioni)
         {
             somma += lezione.StudentiPresenti.Count;
         }
 
-        return somma / Studenti.Count;
+
+        return somma / Lezioni.Count;
     }
 }
